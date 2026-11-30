@@ -1,0 +1,85 @@
+% !TEX root = ../../main/main.tex*
+\hypearticle
+{Reverse Engineering Everything (REA), a ferramenta que revoluciona o paradigma da engenharia reversa com inteligência artificial}
+{Nícolas Pinho}
+{
+
+Em outubro de 2026, um projeto chamado \textit{Reverse Engineer Anything} (REA) ganhou enorme popularidade no GitHub ao propor integrar agentes de IA no processo de engenharia reversa, permitindo que investiguem programas, interpretem seu funcionamento e auxiliem na reconstrução de funcionalidades.
+
+Mas o que exatamente essa ferramenta faz? E por que sua popularização reacendeu discussões sobre propriedade intelectual, segurança e o próprio futuro do desenvolvimento de software?
+
+\section*{Engenharia reversa}
+
+O processo de desenvolvimento de software segue, tradicionalmente, um fluxo de cima para baixo: parte de um código fonte interpretavel, passa por compiladores e ferramentas de análise, até se tornar um binário que pode ser interpretado por um computador, mas dificilmente por um humano.
+
+A engenharia reversa percorre o caminho inverso. Em vez de partir do código-fonte para compreender o programa, parte-se do executável, de seus dados e de seu comportamento para tentar reconstruir sua lógica.
+
+Esse processo, entretanto, não é trivial. Executáveis são representações de baixo nível de um programa, muitas vezes otimizadas para desempenho e, propositalmente, obscuras de forma a proteger a propriedade intelectual de seus desenvolvedores.
+
+Embora já existam ferramentas que facilitam o processo, como o Ghidra ou o IDA, há bastante tempo, esse trabalho ainda é manual e intensivo. Mas, com a REA parte desse processo é automatizado, reduzindo o tempo e o esforço necessários e permitindo que pessoas sem, necessáriamente, um conhecimento especializado possam realizar investigações.
+
+\section*{Funcionamento da REA}
+
+\articleimage{1.0}
+{../sections/engenharia_reversa/REA-flow.jpeg}
+{Fluxo de investigação da REA}
+
+A REA não é propriamente uma nova ferramenta de descompilação, mas funciona como uma camada de integração entre agentes de inteligência artificial e ferramentas tradicionais de análise de software.
+
+Essa comunicação utiliza o \textit{Model Context Protocol} (MCP), um protocolo que permite a modelos de linguagem interagir com ferramentas e serviços externos.
+
+Esse processo pode ser dividido em três etapas:
+
+\begin{hypeitemize}
+\item Investigação: o usuário fornece um programa ou executável e solicita que o agente investigue determinada funcionalidade.
+\item Análise: o agente utiliza ferramentas como Ghidra e Hopper para examinar instruções, identificar funções, mapear dependências e recuperar representações legíveis do código.
+\item Reconstrução: com base nas evidências encontradas, o agente explica o funcionamento da aplicação ou tenta implementar uma funcionalidade equivalente.
+\end{hypeitemize}
+
+Com base nesses ciclos, o agente formula hipóteses, investiga funções relacionadas e utiliza os resultados para orientar novas análises.
+
+É importante ressaltar que o resultado da descompilação é uma representação aproximada do programa, frequentemente em pseudocódigo, que pode perder informações como comentários, nomes originais de variáveis e estruturas utilizadas durante o desenvolvimento.
+
+\section*{A polêmica acerca da propriedade intelectual}
+
+A popularização da REA coincidiu com outro acontecimento que chamou a atenção da comunidade tecnológica: o surgimento de projetos que utilizam inteligência artificial para recriar softwares comerciais.
+
+Entre eles, destacam-se iniciativas que buscaram desenvolver alternativas abertas a produtos da Adobe, Microsoft e Autodesk, reproduzindo funcionalidades de ferramentas conhecidas como Photoshop, Word e AutoCAD.
+
+\articleimage{1.0}
+{../sections/engenharia_reversa/art-craft.png}
+{Software aberto, Art Craft, que viralizou e gerou controversia com a criação de softwares da Adobe utilizando REA.}
+
+O debate ganhou força porque esses projetos demonstraram que agentes de IA podem ser utilizadas também como ferramentas ilegais de reprodução de software que violam propriedade intelectual e colocam ameaças à segurança dos sistemas.
+
+Há ainda uma questão menos evidente: a segurança da própria ferramenta. Em outubro, uma cópia falsa do projeto REA foi identificada distribuindo um executável malicioso, aproveitando-se da popularidade do repositório original.
+
+Além disso, embora a análise seja realizada localmente, os resultados enviados ao agente podem acabar sendo processados pelo provedor do modelo de IA utilizado. Isso exige atenção especial quando se trabalha com programas proprietários ou informações confidenciais.
+
+Isso levanta questões críticas para a sociedade, sobretudo: Como regulamentar e fiscalizar o uso de agentes de IA em atividades de engenharia reversa, visto a sua acessibilidade com essa nova ferramenta?
+
+A resposta não é tão simples. Existe uma diferença jurídica e técnica entre reproduzir código protegido, implementar independentemente uma funcionalidade e desenvolver uma aplicação compatível com determinados padrões.
+
+No Brasil, a Lei 9.609/1998 protege programas de computador, mas também estabelece limites para essa proteção, incluindo situações envolvendo características funcionais e requisitos técnicos.
+
+Portanto, engenharia reversa não é sinônimo de pirataria. Entretanto, tampouco significa que qualquer utilização de suas técnicas seja automaticamente permitida, de forma que a acessibilidade proporcionada pela REA torna a questão ainda mais complexa.
+
+\section*{O que esperar do futuro?}
+
+A engenharia reversa sempre foi uma atividade importante para a computação. Ela possibilitou a preservação de softwares antigos, a interoperabilidade entre sistemas, a análise de malware e o desenvolvimento de alternativas a tecnologias abandonadas.
+
+O que está mudando é o custo e a escala desse processo.
+
+Com agentes capazes de investigar sistemas complexos, formular hipóteses e implementar soluções a partir de evidências, atividades que antes exigiam equipes especializadas podem se tornar significativamente mais acessíveis.
+
+Isso não significa que o desenvolvimento de software deixará de exigir conhecimento técnico. Pelo contrário: compreender arquitetura, algoritmos, segurança e propriedade intelectual continuará sendo fundamental para distinguir uma implementação funcional de uma solução confiável.
+
+Talvez a questão mais interessante não seja se a inteligência artificial conseguirá recriar qualquer software, mas como a sociedade, a indústria e os desenvolvedores irão se adaptar a um cenário em que compreender e reproduzir tecnologias se torna cada vez mais barato.
+
+\highlight{
+Quando o conhecimento necessário para desmontar e reconstruir um sistema deixa de ser restrito a especialistas, não muda apenas a maneira como desenvolvemos software. Muda também a relação entre quem cria, quem utiliza e quem controla a tecnologia.
+}
+
+\originalsource{https://github.com/morluto/rea}
+
+}
