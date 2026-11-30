@@ -1,0 +1,99 @@
+
+\hypearticle
+{A solução mais eficiente é sempre a melhor no xadrez?}
+{Lucas Alves Moreira}
+{
+
+\subtitle{Introdução}
+
+\hspace*{1.5em}Durante décadas, o jogo de xadrez foi utilizado como objeto de estudo na área da computação e teve um papel fundamental na aplicação prática de novas descobertas. Essa relação se deve principalmente ao modo como o jogo é estruturado e o problema que ele representa, isto é: 
+
+\subtitle{\begin{infobox} um problema simples de definir, com regras rígidas, mas extremamente difícil de resolver  \end{infobox}}
+
+\hspace*{1.5em}Sob essa perspectiva, diversos pesquisadores se dedicaram durante anos a um único problema: \textbf{Como fazer uma máquina encontrar consistentemente o melhor lance de uma posição.} Ou seja, como traduzir o xadrez em uma estrutura lógica no qual ela possa interpretá-lo e encontrar sua solução.
+
+\hspace*{1.5em}A história das engines foi marcada por uma evolução constante, partindo de modelos extremamente limitados até alcançarem um marco histórico com a vitória do Deep Blue sobre Garry Kasparov em 1997. Nos anos seguintes, o avanço computacional e o desenvolvimento de novos algoritmos permitiram que engines como Stockfish atingissem níveis de jogo muito superiores aos humanos, consolidando uma trajetória orientada à busca pela solução mais eficiente. Entretanto, em 2020, uma nova linha de pesquisa propôs uma perspectiva diferente: \textbf{em vez de encontrar o melhor lance, compreender como humanos decidem suas jogadas}. Essa mudança não representa apenas uma nova aplicação da inteligência artificial ao xadrez, mas uma ruptura com o próprio objetivo que guiou grande parte de seu desenvolvimento. Afinal, se durante décadas buscamos construir máquinas capazes de superar nossas decisões, o que podemos descobrir quando passamos a utilizá-las para investigar a maneira como nós mesmos decidimos?
+
+\subtitle{AlphaZero}
+
+\hspace*{1.5em}O AlphaZero foi um projeto desenvolvido pelo laboratório de inteligência artificial DeepMind, apresentado em 2017. O modelo representou um marco na história da IA aplicada a jogos complexos, justamente por utilizar uma mesma abordagem para três jogos diferentes através do \textit{self-play}. O modelo trouxe grande inovação ao combinar duas técnicas de modo que uma complementasse a outra, sendo elas o \textbf{Deep Learning} e o \textbf{Monte Carlo Tree Search (MCTS)}. Um dos principais fatores que fez com que essa abordagem funcionasse tão bem foi a simplificação de um dos maiores problemas do xadrez e da computação: \textbf{Como encontrar a melhor das possibilidades em meio a um número inimaginável de opções?} A solução proposta pela equipe foi a de utilizar o \textbf{Deep Learning} como uma espécie de guia para as árvores de busca. Desse modo, ele procura identificar padrões nas posições em busca de duas informações fundamentais:
+
+\begin{hypeitemize}
+    \item \textbf{Policy}: quais lances parecem mais promissores e que, portanto, devem receber maior prioridade na busca.
+    \item \textbf{Value}: uma estimativa de quão favorável aquela posição é para o modelo, de modo a estimar qual lado tem maiores chances.
+\end{hypeitemize}
+
+\hspace*{1.5em}Além disso, o modelo também conta com o \textbf{MCTS} para explorar e avaliar posições através de árvores de variantes, seguindo um ciclo composto por: Seleção, Expansão, Avaliação e Atualização. Desse modo, esse tipo de busca utiliza dois tipos de informação: número de visitas em cada nó e seus resultados, de modo a procurar o resultado que apresente maior consistência.
+
+\articleimage
+{1.0}
+{../sections/xadrez/variationtree.jpeg}
+{Exemplo de arvore de variantes explorada pelo MCTS}
+\hspace*{1.5em}O AlphaZero também utiliza o \textbf{self-play}, uma técnica de aprendizado por reforço na qual o modelo joga repetidamente contra si mesmo, utilizando os resultados de cada partida como feedback para aprimorar seu próprio nível de jogo. Dessa forma, sem depender de partidas humanas ou de estratégias previamente estabelecidas, ele foi capaz de desenvolver e refinar seu próprio estilo de jogo, alcançando um nível de \textbf{desempenho sobre-humano}.
+
+\subtitle{A limitação por trás do AlphaZero}
+
+\hspace*{1.5em}Por mais que a solução apresentada pelo modelo tenha sido um completo sucesso, impactando diretamente o modo como as engines atuais são construídas, seus resultados levantaram questões profundas sobre o futuro das pesquisas e o verdadeiro objetivo a ser alcançado. Isso se deve ao fato de que, ao atingir um nível \textbf{sobre-humano}, o AlphaZero também acabou evidenciando uma distância entre o xadrez humano e o xadrez jogado por máquinas, tornando suas decisões pouco intuitivas, mesmo para jogadores de altíssimo nível. Esse problema pode ser definido por dois principais fatores:
+
+\begin{hypeitemize}
+    \item \textbf{Diferença entre melhor movimento e o movimento mais prático}
+    \item \textbf{Ruptura com conceitos humanos}
+\end{hypeitemize}
+
+\hspace*{1.5em}O modo como as decisões humanas são tomadas no xadrez reflete, em muitos casos, traços de personalidade, estilo e até mesmo circunstâncias externas ao tabuleiro. Ou seja, \textbf{a forma como humanos jogam carrega consigo partes de sua própria humanidade}. Isso faz com que suas decisões, mesmo no mais alto nível, muitas vezes sejam influenciadas por aspectos práticos como segurança da posição, facilidade de encontrar lances, pressão psicológica e diversos outros fatores que tornam o jogo muito mais complexo do que simplesmente escolher movimentos isolados. Além disso, a análise humana tende a se apoiar em estruturas lógicas e conceitos previamente estabelecidos, buscando compreender as posições através de premissas que possam ser interpretadas e justificadas. \textbf{Humanos procuram se basear em lances que seguem premissas bem definidas e que possam ser explicados através de conceitos}. Por outro lado, as engines se diferenciam justamente por não dependerem dessas mesmas estruturas de interpretação, tendo como objetivo encontrar as decisões mais eficientes dentro de seus processos de avaliação e busca, mesmo que elas conduzam a posições psicologicamente desconfortáveis ou que contrariem conceitos previamente estabelecidos. Sendo assim, essa barreira entre os dois mundos se torna muito mais do que um mero detalhe: ela expõe uma peculiaridade humana que por muito tempo foi ignorada:.
+\subtitle{\begin{infobox} o caminho mais eficiente para alcançar o melhor resultado nem sempre é aquele que um humano considera preferível  \end{infobox}}
+
+\subtitle{Maia}
+
+\hspace*{1.5em}A primeira versão da Maia foi apresentada em 2020 por pesquisadores ligados à Universidade de Toronto, no trabalho \textit{Aligning Superhuman AI with Human Behavior: Chess as a Model System}. A ideia central do projeto foi utilizar uma arquitetura de rede neural que já existia (AlphaZero), mas alterar completamente o seu foco. Em vez de tentar encontrar sempre o melhor lance, a Maia tem um objetivo diferente: \textbf{encontrar o lance mais provável de ser jogado por um humano de determinado nível}. Pode parecer uma diferença sutil, mas ela traz consigo um questionamento profundo sobre \textbf{o que de fato significa compreender a lógica por trás de cada escolha}.
+
+\hspace*{1.5em}Diferente de sua base de comparação, AlphaZero, o Maia não aprende através de \textit{self-play}, mas sim utilizando partidas reais de jogadores. Seu principal objetivo é \textbf{compreender} os padrões por trás das decisões humanas. Para isso, ao analisar uma posição, o modelo utiliza informações do tabuleiro e do histórico de lances, aprendendo a identificar padrões de comportamento associados a diferentes níveis de habilidade. Dessa forma, o contexto da partida passa a ter um papel fundamental, permitindo que o modelo não se limite a avaliar uma posição isoladamente, mas também considere como ela foi alcançada.
+
+\articleimage
+{1.0}
+{../sections/xadrez/maiaexemple.png}
+{Diferentes previsões do lance humano a ser jogado, sendo b6 previsto em niveis mais baixos e bxa6 em níveis mais altos devido a sua complexidade}
+
+\vspace{-0.1em}
+
+\subtitle{Comparação entre AlphaZero e Maia}
+
+\hspace*{0.5em}Diante dos argumentos apresentados, podemos utilizar a comparação entre os dois modelos para identificar diferenças fundamentais entre seus objetivos e abordagens. Enquanto o AlphaZero tem como foco encontrar decisões que maximizem suas chances de vitória, o Maia busca estabelecer uma relação entre o comportamento de jogadores humanos e os lances escolhidos em determinadas posições, procurando prever quais movimentos seriam mais prováveis de acordo com o nível de habilidade do jogador. Além disso, os modelos também se distinguem pelo método de aprendizado empregado: o AlphaZero utiliza aprendizado por reforço através de \textit{self-play}, desenvolvendo suas estratégias a partir de partidas contra si mesmo, enquanto o Maia utiliza aprendizado supervisionado, tendo como referência partidas reais e os padrões de decisão presentes no comportamento de jogadores humanos.                
+
+\hspace*{0.5em}\textbf{Características de cada modelo:}
+
+\begin{center}
+\small
+\begin{tabular}{|p{0.20\linewidth}|p{0.32\linewidth}|p{0.32\linewidth}|}
+\hline
+\textbf{Features} & \textbf{AlphaZero} & \textbf{Maia} \\
+\hline
+Método & Aprendizado por reforço & Aprendizado supervisionado \\
+\hline
+Dados & Self-play (partidas contra si mesmo) & Partidas humanas \\
+\hline
+Alvo de aprendizado & Política de busca + resultado da partida & Jogada humana observada \\
+\hline
+Feedback & Resultado das partidas e busca (MCTS) & Erro de previsão \\
+\hline
+Objetivo & Aprender a jogar melhor & Aprender a prever como humanos jogam \\
+\hline
+Busca na previsão & MCTS & Não utiliza tree search na previsão original \\
+\hline
+\end{tabular}
+\end{center}
+\subtitle{Conclusão}
+
+\hspace*{1.5em}Embora o xadrez seja um objeto de estudo bastante específico, ele nos permite compreender de forma clara os avanços da IA e, principalmente, de que modo as pesquisas nessa área vêm sendo conduzidas. Sendo assim, o desenvolvimento de inteligências artificiais capazes de superar nossas limitações em determinados aspectos representa, sem dúvidas, um marco significativo na tecnologia e um passo expressivo na história da humanidade. Por outro lado, o distanciamento provocado por esses avanços nos leva a refletir sobre nosso papel enquanto humanidade diante desse novo tipo de inteligência, visto que, por mais eficientes que sejam esses modelos, eles ainda estão sujeitos à maneira como escolhemos utilizá-los.
+
+\hspace*{1.5em}Sob essa perspectiva, podemos observar uma busca incessante, na atualidade, por algo capaz de substituir o pensamento humano, muitas vezes classificando-o como ultrapassado ou até mesmo inferior ao de uma máquina. Entretanto, as diferenças entre as abordagens apresentadas ao longo do texto tornam evidente que essas duas perspectivas não são contraditórias entre si, mas, muito pelo contrário, representam necessidades distintas que caminham lado a lado em prol de uma evolução comum. A quebra de paradigma representada pelo Maia não invalida todo o avanço que as engines conquistaram durante décadas de aperfeiçoamento, mas demonstra justamente como a evolução tecnológica também pode impactar diretamente a evolução humana. Afinal, mesmo que a inteligência artificial tenha alcançado patamares que ultrapassam nossas próprias limitações, o retorno ao ser humano ainda se apresenta como uma possibilidade fundamental.
+
+\hspace*{1.5em}Nesse sentido, a questão colocada nunca foi simplesmente \textbf{qual inteligência é superior}, mas sim: \textbf{de que modo cada uma pode contribuir para nossa evolução enquanto seres dotados de necessidades, mas, principalmente, enquanto seres pensantes?} Dessa forma, compreender o pensamento humano e as estruturas que orientam nossas decisões continua sendo um ponto crucial, que não pode ser abandonado. Afinal, mesmo diante de todos os avanços tecnológicos, as grandes transformações da humanidade sempre estiveram profundamente conectadas ao desenvolvimento e ao aperfeiçoamento do pensamento humano.
+
+\begin{center}
+\textit{``Não precisamos de outros mundos. Precisamos de um espelho, o homem precisa do homem.''}
+
+\textit{Dr. Snaut, Solaris (1972)}
+\end{center}
+
+}
