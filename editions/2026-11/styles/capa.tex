@@ -7,6 +7,18 @@
 \end{tikzpicture}
 \clearpage
 
+% MACRO: HYPE ANUNCIA (página de avisos) --------------------
+% Uso, no capa.tex, entre a capa e o sumário (se não houver anúncios, não use):
+%   \paginaanuncios{
+%     \anuncioitem{../styles/anuncio1.png}{Título}{Texto curto}{https://link}
+%     \anuncioitem{../styles/anuncio2.png}{Título}{Texto curto}{https://link}
+%   }
+% As imagens devem ser quadradas. O link (4º argumento) é opcional: deixe {} para não linkar.
+\paginaanuncios{
+  \anuncioitem{../styles/anuncio1.png}{Inscrições}{Curso de Machine Learning}{Texto curto de até 3 linhas}{Inscreva-se}{https://link}
+  \anuncioitem{../styles/anuncio2.png}{Podcast}{Hypecast - EP 01 - ft Ana Raquel}{Texto curto de até 3 linhas}{Saiba mais}{https://www.youtube.com/watch?v=cNAHxl4pqLs&t=2s}
+}
+
 % PÁGINA 2: SUMÁRIO ------------------------------------------------
 
 \begin{minipage}[t]{0.48\textwidth}

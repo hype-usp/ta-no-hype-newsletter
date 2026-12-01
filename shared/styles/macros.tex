@@ -205,3 +205,77 @@ bottom=1mm
 \href{#1}{\includegraphics[width=1.0\columnwidth]{../../../shared/assets/final.png}}
 \end{center}
 }
+
+% MACRO: PÁGINA DE AVISOS (inscrições, eventos e projetos do Hype) ------------
+% Uso, no capa.tex, entre a capa e o sumário (se não houver avisos, não use):
+%   \paginaanuncios{
+%     \anuncioitem{../styles/anuncio1.png}{Inscrições}{Título}{Texto curto}{Inscreva-se}{https://link}
+%     \anuncioitem{../styles/anuncio2.png}{Evento}{Título}{Texto curto}{Saiba mais}{https://link}
+%   }
+% Imagens quadradas. Botão e link são opcionais: deixe {} nos dois para não mostrar o botão.
+% O nome e a descrição da página mudam em um lugar só (as duas linhas abaixo).
+
+\newcommand{\anuncioNome}{Por dentro do Hype!}
+\newcommand{\anuncioSub}{Fique ciente dos inscrições, eventos e projetos abertos ao público o Hype está promovendo totalmente de graça!}
+
+\newlength{\anuncioimg}
+\newlength{\anuncioimgh}
+\setlength{\anuncioimg}{3.2cm}
+\setlength{\anuncioimgh}{1.25\anuncioimg} % proporção 4:5 (formato retrato do Instagram)
+
+\newcommand{\anuncioitem}[6]{%
+% #1 imagem, #2 etiqueta, #3 título, #4 texto, #5 texto do botão, #6 link
+\begin{tcolorbox}[
+  colback=HypePurple!8, colframe=HypePurple!8, boxrule=0pt, arc=4mm,
+  left=4mm, right=4mm, top=4mm, bottom=4mm,
+  before skip=0.45cm, after skip=0.05cm
+]
+\begin{minipage}[t]{\anuncioimg}
+\begin{tikzpicture}[baseline=(current bounding box.north)]
+  \begin{scope}
+    \clip[rounded corners=3mm] (0,0) rectangle (\anuncioimg,\anuncioimgh);
+    \node[anchor=south west,inner sep=0pt] at (0,0)
+      {\includegraphics[width=\anuncioimg,height=\anuncioimgh]{#1}};
+  \end{scope}
+  \draw[HypeOrange, line width=2pt, rounded corners=3mm]
+    (0,0) rectangle (\anuncioimg,\anuncioimgh);
+\end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{\dimexpr\linewidth-\anuncioimg-0.5cm\relax}
+\tcbox[on line, colback=HypePurple, colframe=HypePurple, arc=2mm,
+       boxsep=0pt, left=3pt, right=3pt, top=2pt, bottom=2pt]
+  {\color{white}\scriptsize\bfseries\MakeUppercase{#2}}
+
+\vspace{0.15cm}
+{\fontsize{17}{19}\selectfont\bfseries\color{HypePurple}#3}
+
+\vspace{0.15cm}
+#4
+\ifx\relax#6\relax\else
+
+\vspace{0.2cm}
+\href{#6}{\tcbox[on line, colback=HypeOrange, colframe=HypeOrange, arc=2mm,
+       boxsep=0pt, left=8pt, right=8pt, top=4.5pt, bottom=4.5pt]
+  {\color{white}\small\bfseries #5~~$\leftarrow$}}
+\fi
+\end{minipage}
+\end{tcolorbox}
+}
+
+\newcommand{\paginaanuncios}[1]{%
+\begin{center}
+\noindent
+{\fontsize{34}{38}\selectfont\bfseries\color{HypeOrange}\anuncioNome}\\[0.1cm]
+{\large\color{HypePurple}\anuncioSub}
+\end{center}
+
+\vspace{0.1cm}
+\center{\color{HypeOrange}\rule{17cm}{3pt}}
+
+\vspace{0.1cm}
+
+#1
+
+\clearpage
+}
