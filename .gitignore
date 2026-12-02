@@ -24,3 +24,4 @@ Thumbs.db
 
 editions/*/preview/preview.pdf
 editions/*/main/main.pdf
+.venv/
