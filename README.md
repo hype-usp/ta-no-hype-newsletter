@@ -47,18 +47,42 @@ newsletter/
 
 > Responsabilidade exclusiva do Diretor (e demais curiosos que quiserem se aventurar localmente por algum motivo). Colaboradores não devem criar pastas de edição, só a pasta do próprio artigo dentro de uma edição já existente (veja o [CONTRIBUTING.md](CONTRIBUTING.md)).
 
+### Com o script (recomendado)
+
+Na raiz do repositório, com a `master` atualizada e sem alterações pendentes:
+
+```bash
+python scripts/nova_edicao.py 2026-12
+```
+
+O script copia o template, preenche mês, ano e número da edição, remove o artigo de exemplo, cria a branch `edicao/2026-12` e faz o commit. No final ele imprime um checklist do que falta preencher.
+
+Opções úteis:
+
+| Opção | O que faz |
+|---|---|
+| `--dry-run` | mostra o que seria feito, sem alterar nada |
+| `--numero 6` | define o número da edição (por padrão, é a contagem das pastas de edição mais um) |
+| `--sem-branch` | só cria a pasta, sem branch nem commit |
+| `--push` | envia a branch para o GitHub |
+
+No Windows, se `python` não for o interpretador certo, use `py scripts\nova_edicao.py 2026-12`. O script usa só a biblioteca padrão do Python. Para rodar os testes: `python scripts/test_nova_edicao.py`.
+
+### Manualmente
+
 **1.** Copie o template para uma nova pasta:
 ```bash
 cp -r editions/0.template editions/YYYY-MM
 ```
 
-**2.** No arquivo `main/main.tex` da nova pasta, atualize mês e ano:
+**2.** No arquivo `main/main.tex` da nova pasta, atualize mês, ano e número da edição:
 ```latex
-\newcommand{\edicaoMes}{Outubro}
-\newcommand{\edicaoAno}{2025}
+\newcommand{\edicaoMes}{DEZEMBRO}
+\newcommand{\edicaoAno}{2026}
+\newcommand{\edicaoNumero}{06}
 ```
 
-**3.** Escreva os artigos nas pastas `sections/nome-do-artigo/`, uma por colaborador (veja o [CONTRIBUTING.md](CONTRIBUTING.md)).
+**3.** Apague `sections/artigo1` e escreva os artigos nas pastas `sections/nome-do-artigo/`, uma por colaborador (veja o [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 **4.** Compile com XeLaTeX. Entre na pasta `main/` da edição e rode `latexmk -xelatex main.tex`, ou duas passadas manuais:
 ```bash
