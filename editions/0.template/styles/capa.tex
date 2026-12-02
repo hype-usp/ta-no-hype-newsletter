@@ -1,3 +1,22 @@
+% PÁGINA 1: CAPA (imagem em tela cheia) ---------------------------
+\thispagestyle{empty}
+\null
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0pt,anchor=south west] at (current page.south west)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../styles/capa.png}};
+\end{tikzpicture}
+\clearpage
+
+% PÁGINA DE AVISOS (opcional) -------------------------------------
+% Descomente para usar. Se a edição não tiver avisos, apague o bloco.
+% As imagens devem ter proporção 4:5. O link é opcional: deixe {} nos dois últimos argumentos para não mostrar o botão.
+%\paginaanuncios{
+%  \anuncioitem{../styles/anuncio1.png}{Inscrições}{Título}{Texto curto de até 3 linhas}{Inscreva-se}{https://link}
+%  \anuncioitem{../styles/anuncio2.png}{Evento}{Título}{Texto curto de até 3 linhas}{Saiba mais}{https://link}
+%}
+
+% PÁGINA DO SUMÁRIO ------------------------------------------------
+
 \begin{minipage}[t]{0.48\textwidth}
 
 \includegraphics[width=0.65\textwidth]{../../../shared/assets/logo.png}
@@ -26,21 +45,12 @@
 
 \end{minipage}
 
-\vspace{0.3cm}
-
-%\begin{center}
-
-% \includegraphics[width=0.5\textwidth]{../shared/assets/capa.png}
-
-% \end{center}
-
-
-\vspace{1.5cm}
+\vspace{1.8cm}
 
 \summaryitem
 {01}
 {Título}
-{Prévia do artigo, afim de chamar atenção do leitor}
+{Prévia do artigo, a fim de chamar a atenção do leitor.}
 {02}
 
 \pagebreak

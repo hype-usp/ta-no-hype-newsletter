@@ -18,7 +18,7 @@ jobs:
         id: editions
         run: |
           editions=$(git diff --name-only origin/${{ github.base_ref }}...HEAD \
-            | grep -oE '^editions/[^/]+' | sort -u | grep -v '0.template' || true)
+            | grep -oE '^editions/[^/]+' | sort -u || true)
           echo "list<<EOF" >> "$GITHUB_OUTPUT"
           echo "$editions" >> "$GITHUB_OUTPUT"
           echo "EOF" >> "$GITHUB_OUTPUT"

@@ -9,6 +9,8 @@ on:
 
 jobs:
   check-scope:
+    # PRs de criação de edição (branch edicao/AAAA-MM) mexem fora de sections/ de propósito
+    if: ${{ !startsWith(github.head_ref, 'edicao/') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
